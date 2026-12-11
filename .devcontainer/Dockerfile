@@ -1,10 +1,13 @@
+# pixi comes from its official image, not a release download, so that the
+# Dependabot docker entry bumps the pixi version with the base image. Dependabot
+# reads only FROM lines: it never bumps an ARG or a URL. The binary is static,
+# so it runs on any base.
+FROM ghcr.io/prefix-dev/pixi:0.86.0 AS pixi
+
 FROM mcr.microsoft.com/devcontainers/base:3-ubuntu26.04
 
-ARG PIXI_VERSION=v0.86.0
-
-RUN curl -L -o /usr/local/bin/pixi -fsSL --compressed "https://github.com/prefix-dev/pixi/releases/download/${PIXI_VERSION}/pixi-$(uname -m)-unknown-linux-musl" \
-    && chmod +x /usr/local/bin/pixi \
-    && pixi info
+COPY --from=pixi /usr/local/bin/pixi /usr/local/bin/pixi
+RUN pixi info
 
 # The base image ships a CA bundle that still trusts emSign ECC Root CA - G3,
 # whose intermediates had their keys cracked in October 2026
