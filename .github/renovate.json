@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Python and pixi packages only. Dependabot updates GitHub Actions and the devcontainer.",
+  "enabledManagers": ["pep621", "pixi"],
+  "schedule": ["* * 1 * *"],
+  "minimumReleaseAge": "7 days",
+  "prHourlyLimit": 0,
+  "constraints": { "python": "3.10" },
+  "constraintsFiltering": "strict",
+  "packageRules": [
+    {
+      "matchPackageNames": ["*"],
+      "groupName": "lib-dependencies"
+    },
+    {
+      "matchPackageNames": ["prek", "pytest", "pytest-cov", "hypothesis", "ruff", "coverage"],
+      "groupName": "dev-dependencies"
+    },
+    {
+      "description": "The python entries select the supported versions, so a person changes them.",
+      "matchManagers": ["pixi"],
+      "matchPackageNames": ["python"],
+      "enabled": false
+    }
+  ]
+}
