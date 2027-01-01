@@ -2,7 +2,7 @@
 # Dependabot docker entry bumps the pixi version with the base image. Dependabot
 # reads only FROM lines: it never bumps an ARG or a URL. The binary is static,
 # so it runs on any base.
-FROM ghcr.io/prefix-dev/pixi:0.86.0 AS pixi
+FROM ghcr.io/prefix-dev/pixi:0.87.0 AS pixi
 
 FROM mcr.microsoft.com/devcontainers/base:3-ubuntu26.04
 
