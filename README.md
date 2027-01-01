@@ -10,7 +10,7 @@ This has basic setup for
 * pulling updates from this template
 * codecov
 * pypi upload
-* dependabot
+* dependabot for GitHub Actions and the devcontainer, renovate for the python and pixi packages
 
 ## One ruff version
 
@@ -20,7 +20,7 @@ Ruff is pinned once, as `ruff==X.Y.Z` in `pyproject.toml`. Everything else runs 
 * the prek hooks in `.pre-commit-config.yaml` are `repo: local` hooks that run `pixi run --locked ruff ...`, so they carry no version of their own
 * CI (`ci.yml` and `prek.yaml`) installs the pixi environment with `setup-pixi` and `locked: true`, so CI fails when `pixi.lock` does not match `pyproject.toml`. It does not run a stale ruff.
 
-To change the ruff version, edit the pin in `pyproject.toml` and run `pixi lock`. Dependabot changes only `pyproject.toml`, so run `pixi lock` on its PR before you merge it. Do not add a `rev:` for ruff to `.pre-commit-config.yaml` or a `version:` to a ruff GitHub action. Child repos pick this setup up through `pixi run update-from-template-repo`.
+To change the ruff version, edit the pin in `pyproject.toml` and run `pixi lock`. Renovate updates `pixi.lock` in the same PR. A Dependabot security PR changes only `pyproject.toml`, so run `pixi lock` on it before you merge it. Do not add a `rev:` for ruff to `.pre-commit-config.yaml` or a `version:` to a ruff GitHub action. Child repos pick this setup up through `pixi run update-from-template-repo`.
 
 ## Continuous Integration Status
 

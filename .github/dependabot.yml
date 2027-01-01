@@ -5,24 +5,8 @@
 
 version: 2
 updates:
-  - package-ecosystem: "pip" # See documentation for possible values
-    directory: "/" # Location of package manifests
-    schedule:
-      interval: "monthly"
-    groups:
-      dev-dependencies:
-        #try to group all development dependencies updates into a single pr
-        patterns:
-          - "prek"
-          - "pytest"
-          - "pytest-cov"
-          - "hypothesis"
-          - "ruff"
-          - "coverage"
-      lib-dependencies:
-        #try to group all third party library updates into a single pr
-        patterns:
-          - "*"
+  # No "pip" entry: Dependabot cannot update pixi.lock, so Renovate updates the
+  # Python and pixi packages. See renovate.json.
   # Template-only: this watches .devcontainer/Dockerfile. A child repo that
   # uses the prebuilt image and has no Dockerfile should drop this entry, or
   # every Dependabot run reports a missing dependency file.
